@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-body: 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif;
+    --font-brand-italic: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-brand-italic {
+    font-family: var(--font-brand-italic);
+    font-style: italic;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #2c050a;
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -10%, rgba(220, 38, 38, 0.34), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(153, 27, 27, 0.28), transparent 65%),
+      linear-gradient(165deg, #4b0711 0%, #2d050b 46%, #180608 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+  }
+}
+
+/* Deep Red & Dark Charcoal Premium Surfaces */
+.red-header-surface {
+  background: linear-gradient(135deg, rgba(112, 10, 24, 0.94) 0%, rgba(44, 7, 13, 0.96) 65%, rgba(22, 8, 11, 0.97) 100%);
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(248, 113, 113, 0.22);
+}
+
+.red-nav-surface {
+  background: linear-gradient(180deg, rgba(56, 8, 16, 0.95) 0%, rgba(28, 7, 11, 0.97) 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.red-card {
+  background: linear-gradient(165deg, rgba(66, 11, 20, 0.88) 0%, rgba(27, 9, 13, 0.94) 100%);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(185, 28, 28, 0.12);
+}
+
+.red-card-soft {
+  background: linear-gradient(160deg, rgba(78, 13, 24, 0.72) 0%, rgba(30, 10, 14, 0.86) 100%);
+  border: 1px solid rgba(248, 113, 113, 0.16);
+}
+
+.red-glow-btn {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.red-glow-btn:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow: 0 6px 22px rgba(239, 68, 68, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.red-icon-btn {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(252, 165, 165, 0.18);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.red-icon-btn:hover {
+  background: rgba(220, 38, 38, 0.32);
+  border-color: rgba(252, 165, 165, 0.38);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+}
+
+/* Lightweight GPU-composited subtle shimmer */
+@keyframes subtleShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.shimmer-surface {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 228, 230, 0.11) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: subtleShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
