@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="mnw-bg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#0b1e7a"/>
+      <stop offset="65%" stop-color="#05084a"/>
+      <stop offset="100%" stop-color="#03023e"/>
+    </radialGradient>
+    <radialGradient id="mnw-glow" cx="50%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mnw-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="48%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#mnw-bg)"/>
+  <rect width="512" height="512" rx="108" fill="url(#mnw-glow)"/>
+  <circle cx="256" cy="240" r="158" fill="none" stroke="url(#mnw-gold)" stroke-width="6" stroke-opacity="0.7"/>
+  <text x="256" y="282" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="122" letter-spacing="4" fill="url(#mnw-gold)">MNW</text>
+  <text x="256" y="346" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="24" letter-spacing="10" fill="#fde68a">MNW</text>
+</svg>

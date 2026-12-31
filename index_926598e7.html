@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আবু বকর নিউজ ও সোশ্যাল হাব</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --border: #334155;
+      --radius: 14px;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+    a { color: #38bdf8; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 16px;
+    }
+    body.light header { background: rgba(255, 255, 255, 0.92); }
+    .container { max-width: 820px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-badge {
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .live-badge.offline { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+    .sub-info { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    .controls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+    .search-row { display: flex; gap: 8px; }
+    .input, select, textarea {
+      width: 100%; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem;
+    }
+    .input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .admin-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; margin-top: 16px; display: none;
+    }
+    .admin-card.show { display: block; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 8px; font-size: 0.88rem; }
+
+    .quick-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; margin-top: 16px; cursor: pointer;
+    }
+    .quick-top { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    .fake-input {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+      padding: 9px 14px; color: var(--muted); font-size: 0.9rem; width: 100%;
+    }
+
+    .feed-header { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 12px; flex-wrap: wrap; gap: 8px; }
+    .post-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+    }
+    .post-card.highlight { border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .badge-cat { background: rgba(37, 99, 235, 0.18); color: #60a5fa; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .post-title { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; }
+    .post-body { font-size: 0.95rem; white-space: pre-line; margin-bottom: 12px; }
+    .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; }
+    .post-actions {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
+    .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); display: none; }
+    .comments-box.open { display: block; }
+    .comment-item { background: var(--surface-2); padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; font-size: 0.86rem; }
+    .comment-form { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 18px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; z-index: 200;
+      display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .toast.show { display: block; }
+
+    footer {
+      max-width: 820px; margin: 28px auto 0; padding: 18px 16px;
+      border-top: 1px solid var(--border); text-align: center; font-size: 0.84rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>আবু বকর নিউজ ও সোশ্যাল হাব <span id="syncStatus" class="live-badge">ক্লাউড সংযুক্ত হচ্ছে...</span></h1>
+        <div class="sub-info">জনতার সংবাদ ও সোশ্যাল প্ল্যাটফর্ম • পরিচালনা ও সম্পাদক: <strong>আবু বকর সিদ্দিক</strong></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" onclick="openPostModal()">+ সংবাদ লিখুন</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="সব">সব সংবাদ</button>
+        <button class="tab" data-cat="নিজ এলাকার খবর">নিজ এলাকার খবর</button>
+        <button class="tab" data-cat="জাতীয় সংবাদ">জাতীয় সংবাদ</button>
+        <button class="tab" data-cat="মতামত দিন">মতামত দিন</button>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" class="input" type="text" placeholder="শিরোনাম, এলাকা, লেখক খুঁজুন..." oninput="renderPosts()" />
+        <button class="btn btn-secondary" onclick="toggleAdminCard()">অ্যাডমিন</button>
+        <button class="btn btn-secondary" onclick="toggleTheme()" title="থিম পরিবর্তন">☀️</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding: 0 16px;">
+  <section id="adminCard" class="admin-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong>পরিচালনা, সম্পাদক, প্রতিষ্ঠাতা ও অ্যাডমিন পরিচিতি</strong>
+      <button class="btn btn-sm btn-secondary" onclick="toggleAdminMode()" id="adminModeBtn">অ্যাডমিন লগইন</button>
+    </div>
+    <div class="admin-grid">
+      <div><strong>নাম:</strong> আবু বকর সিদ্দিক</div>
+      <div><strong>পদবি:</strong> প্রতিষ্ঠাতা, সম্পাদক ও অ্যাডমিন</div>
+      <div><strong>মোবাইল:</strong> <a href="tel:01326974330">০১৩২৬৯৭৪৩৩০</a></div>
+      <div><strong>ইমেইল:</strong> <a href="mailto:abubakarshiddkm@gmail.com">abubakarshiddkm@gmail.com</a></div>
+    </div>
+    <div style="margin-top:10px; font-size:0.82rem; color:var(--muted);">
+      সকলের লেখা সংবাদ ও পোস্ট স্বয়ংক্রিয়ভাবে ক্লাউডে সংরক্ষিত হয় এবং যেকোনো ব্রাউজার থেকে দেখা যায়।
+    </div>
+  </section>
+
+  <div class="quick-box" onclick="openPostModal()">
+    <div class="quick-top">
+      <div class="avatar">আ</div>
+      <div class="fake-input">নিজ এলাকার খবর, তথ্য বা মতামত লিখুন — সবাই দেখতে পাবে...</div>
+    </div>
+  </div>
+
+  <div class="feed-header">
+    <div>
+      <h2 style="font-size:1.15rem;">সর্বশেষ সংবাদ ও কমিউনিটি পোস্ট (<span id="postCount">0</span>)</h2>
+      <div style="font-size:0.82rem; color:var(--muted);">সবাই নিজের সংবাদ প্রকাশ, লাইক, কমেন্ট ও পাবলিক লিংক শেয়ার করতে পারেন।</div>
+    </div>
+    <select id="sortSelect" style="width:auto;" onchange="renderPosts()">
+      <option value="newest">নতুন আগে</option>
+      <option value="popular">জনপ্রিয় আগে</option>
+    </select>
+  </div>
+
+  <div id="postsFeed"></div>
+</main>
+
+<footer>
+  <p><strong>আবু বকর নিউজ ও সোশ্যাল হাব</strong> — পরিচালনা, সম্পাদক, প্রতিষ্ঠাতা ও অ্যাডমিন: <strong>আবু বকর সিদ্দিক</strong></p>
+  <p style="margin-top:4px;">মোবাইল: <a href="tel:01326974330">০১৩২৬৯৭৪৩৩০</a> | ইমেইল: <a href="mailto:abubakarshiddkm@gmail.com">abubakarshiddkm@gmail.com</a></p>
+</footer>
+
+<div id="postModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>নতুন সংবাদ বা পোস্ট লিখুন</h3>
+      <button class="btn btn-sm btn-secondary" onclick="closePostModal()">✕</button>
+    </div>
+    <form id="postForm" onsubmit="submitPost(event)">
+      <div class="field">
+        <label>আপনার নাম *</label>
+        <input id="authorName" class="input" type="text" placeholder="যেমন: আবু বকর সিদ্দিক" required />
+      </div>
+      <div class="field">
+        <label>এলাকা / স্থান *</label>
+        <input id="authorLocation" class="input" type="text" placeholder="যেমন: কমলগঞ্জ, মৌলভীবাজার / সিলেট" required />
+      </div>
+      <div class="field">
+        <label>বিভাগ *</label>
+        <select id="postCategory">
+          <option value="নিজ এলাকার খবর">নিজ এলাকার খবর</option>
+          <option value="জাতীয় সংবাদ">জাতীয় সংবাদ</option>
+          <option value="মতামত দিন">মতামত দিন</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>সংবাদ বা পোস্টের শিরোনাম *</label>
+        <input id="postTitle" class="input" type="text" placeholder="সংক্ষিপ্ত ও স্পষ্ট শিরোনাম লিখুন" required />
+      </div>
+      <div class="field">
+        <label>বিস্তারিত বিবরণ *</label>
+        <textarea id="postContent" rows="4" placeholder="ঘটনা বা তথ্যের বিস্তারিত লিখুন..." required></textarea>
+      </div>
+      <div class="field">
+        <label>ছবির লিংক (ঐচ্ছিক - সঠিক https:// লিংক দিন)</label>
+        <input id="postImageUrl" class="input" type="url" placeholder="https://example.com/photo.jpg" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn btn-secondary" onclick="closePostModal()">বাতিল</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">পাবলিশ করুন</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, onSnapshot, query, orderBy,
+    doc, updateDoc, deleteDoc, increment, arrayUnion, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCGSkCmeNHIo_fbLN3JAYOuar2G3v2v2Wo",
+    authDomain: "siddik-social-news.firebaseapp.com",
+    projectId: "siddik-social-news",
+    storageBucket: "siddik-social-news.firebasestorage.app",
+    messagingSenderId: "503964514190",
+    appId: "1:503964514190:web:c13cf6dc67b99f9e4ed6df",
+    measurementId: "G-9T2594P6GF"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const postsCol = collection(db, "posts");
+
+  const defaultSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f766e"/>
+      </linearGradient></defs>
+      <rect width="800" height="360" fill="url(#g)"/>
+      <text x="50%" y="48%" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="bold" text-anchor="middle">আবু বকর নিউজ ও সোশ্যাল হাব</text>
+      <text x="50%" y="60%" fill="#cbd5e1" font-size="18" font-family="sans-serif" text-anchor="middle">জনতার সংবাদ • সবার কথা সবার খবর</text>
+    </svg>`
+  );
+
+  const samplePosts = [
+    {
+      id: "sample-1",
+      author: "আবু বকর সিদ্দিক",
+      location: "কমলগঞ্জ, মৌলভীবাজার",
+      category: "নিজ এলাকার খবর",
+      title: "স্বাগতম! এখন থেকে সবাই নিজের এলাকার সংবাদ ও তথ্য প্রকাশ করতে পারবেন",
+      content: "আবু বকর নিউজ ও সোশ্যাল হাবে আপনাকে স্বাগতম। উপরে '+ সংবাদ লিখুন' বাটনে ক্লিক করে আপনার এলাকার যেকোনো খবর, সমস্যা বা মতামত প্রকাশ করুন। আপনার পোস্টটি সাথে সাথে সবার ফোনে দেখা যাবে এবং আলাদা পাবলিক লিংকও শেয়ার করতে পারবেন।",
+      imageUrl: defaultSvg,
+      likes: 12,
+      comments: [{ author: "পাঠক", text: "খুবই সুন্দর উদ্যোগ!", time: "এইমাত্র" }],
+      createdAtMs: Date.now()
+    }
+  ];
+
+  let cloudPosts = [];
+  let activeCategory = "সব";
+  let isAdmin = false;
+  const highlightPostId = new URLSearchParams(window.location.search).get("post");
+  const syncBadge = document.getElementById("syncStatus");
+
+  try {
+    const q = query(postsCol, orderBy("createdAtMs", "desc"));
+    onSnapshot(q, (snapshot) => {
+      syncBadge.textContent = "● লাইভ ক্লাউড চালু";
+      syncBadge.classList.remove("offline");
+      cloudPosts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      window.renderPosts();
+    }, (err) => {
+      console.error("Firestore error:", err);
+      syncBadge.textContent = "লোকাল মোড (Firestore Rules চেক করুন)";
+      syncBadge.classList.add("offline");
+      cloudPosts = JSON.parse(localStorage.getItem("ab_news_fallback") || "[]");
+      window.renderPosts();
+    });
+  } catch (e) {
+    syncBadge.textContent = "অফলাইন মোড";
+    syncBadge.classList.add("offline");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  function formatTime(ms) {
+    if (!ms) return "এইমাত্র";
+    const diff = Math.floor((Date.now() - ms) / 60000);
+    if (diff < 1) return "এইমাত্র";
+    if (diff < 60) return `${diff} মিনিট আগে`;
+    const hrs = Math.floor(diff / 60);
+    if (hrs < 24) return `${hrs} ঘণ্টা আগে`;
+    const days = Math.floor(hrs / 24);
+    return `${days} দিন আগে`;
+  }
+
+  function escapeHtml(str = "") {
+    return String(str).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  window.renderPosts = function () {
+    const feed = document.getElementById("postsFeed");
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const sortBy = document.getElementById("sortSelect").value;
+
+    let list = cloudPosts.length > 0 ? [...cloudPosts] : [...samplePosts];
+
+    if (activeCategory !== "সব") {
+      list = list.filter(p => p.category === activeCategory);
+    }
+    if (search) {
+      list = list.filter(p =>
+        (p.title || "").toLowerCase().includes(search) ||
+        (p.content || "").toLowerCase().includes(search) ||
+        (p.location || "").toLowerCase().includes(search) ||
+        (p.author || "").toLowerCase().includes(search)
+      );
+    }
+
+    if (sortBy === "popular") {
+      list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    } else {
+      list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    }
+
+    document.getElementById("postCount").textContent = list.length;
+
+    if (list.length === 0) {
+      feed.innerHTML = `<div class="post-card" style="text-align:center; color:var(--muted);">কোনো সংবাদ পাওয়া যায়নি। প্রথম সংবাদটি আপনিই লিখুন!</div>`;
+      return;
+    }
+
+    feed.innerHTML = list.map(post => {
+      const comments = Array.isArray(post.comments) ? post.comments : [];
+      const isHighlighted = highlightPostId && post.id === highlightPostId;
+      const imgTag = post.imageUrl
+        ? `<img class="post-img" src="${escapeHtml(post.imageUrl)}" alt="সংবাদের ছবি" onerror="this.style.display='none'" />`
+        : "";
+
+      return `
+        <article class="post-card ${isHighlighted ? "highlight" : ""}" id="post-${post.id}">
+          <div class="post-meta">
+            <span class="badge-cat">${escapeHtml(post.category || "সংবাদ")}</span>
+            <span>📍 ${escapeHtml(post.location || "বাংলাদেশ")}</span>
+            <span>• ${formatTime(post.createdAtMs)}</span>
+            <span>• লেখক: <strong>${escapeHtml(post.author || "পাঠক")}</strong></span>
+          </div>
+          <h3 class="post-title">${escapeHtml(post.title)}</h3>
+          <div class="post-body">${escapeHtml(post.content)}</div>
+          ${imgTag}
+          <div class="post-actions">
+            <button class="btn btn-sm btn-secondary" onclick="likePost('${post.id}')">👍 লাইক (${post.likes || 0})</button>
+            <button class="btn btn-sm btn-secondary" onclick="toggleComments('${post.id}')">💬 মতামত (${comments.length})</button>
+            <button class="btn btn-sm btn-secondary" onclick="sharePost('${post.id}')">🔗 পাবলিক লিংক</button>
+            ${isAdmin && !post.id.startsWith("sample-") ? `<button class="btn btn-sm btn-danger" onclick="deletePost('${post.id}')">🗑 মুছুন</button>` : ""}
+          </div>
+          <div class="comments-box ${isHighlighted ? "open" : ""}" id="comments-${post.id}">
+            <div>
+              ${comments.map(c => `
+                <div class="comment-item">
+                  <strong>${escapeHtml(c.author || "পাঠক")}:</strong> ${escapeHtml(c.text)}
+                </div>
+              `).join("") || `<div style="font-size:0.82rem; color:var(--muted);">এখনও কোনো মন্তব্য নেই।</div>`}
+            </div>
+            <div class="comment-form">
+              <input id="cname-${post.id}" class="input" style="max-width:150px;" placeholder="আপনার নাম" />
+              <input id="ctext-${post.id}" class="input" style="flex:1;" placeholder="মন্তব্য লিখুন..." />
+              <button class="btn btn-sm btn-primary" onclick="addComment('${post.id}')">পাঠান</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  };
+
+  window.submitPost = async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "পাবলিশ হচ্ছে...";
+
+    const newPost = {
+      author: document.getElementById("authorName").value.trim(),
+      location: document.getElementById("authorLocation").value.trim(),
+      category: document.getElementById("postCategory").value,
+      title: document.getElementById("postTitle").value.trim(),
+      content: document.getElementById("postContent").value.trim(),
+      imageUrl: document.getElementById("postImageUrl").value.trim(),
+      likes: 0,
+      comments: [],
+      createdAtMs: Date.now(),
+      createdAt: serverTimestamp()
+    };
+
+    try {
+      const docRef = await addDoc(postsCol, newPost);
+      document.getElementById("postForm").reset();
+      window.closePostModal();
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${docRef.id}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).catch(() => {});
+      showToast("সংবাদটি লাইভ পাবলিশ হয়েছে ও পাবলিক লিংক কপি হয়েছে!");
+    } catch (err) {
+      console.error(err);
+      const localList = JSON.parse(localStorage.getItem("ab_news_fallback") || "[]");
+      newPost.id = "local-" + Date.now();
+      localList.unshift(newPost);
+      localStorage.setItem("ab_news_fallback", JSON.stringify(localList));
+      cloudPosts = localList;
+      window.renderPosts();
+      window.closePostModal();
+      showToast("লোকালভাবে সেভ হয়েছে। সবার ফোনে দেখাতে Firebase Firestore চালু করুন।");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "পাবলিশ করুন";
+    }
+  };
+
+  window.likePost = async function (id) {
+    if (id.startsWith("sample-") || id.startsWith("local-")) {
+      showToast("লাইভ ক্লাউড পোস্টে লাইক কাজ করবে!");
+      return;
+    }
+    try {
+      await updateDoc(doc(db, "posts", id), { likes: increment(1) });
+    } catch (e) {
+      showToast("লাইক আপডেট করা যায়নি।");
+    }
+  };
+
+  window.addComment = async function (id) {
+    const nameEl = document.getElementById(`cname-${id}`);
+    const textEl = document.getElementById(`ctext-${id}`);
+    const text = textEl.value.trim();
+    if (!text) return;
+    const author = nameEl.value.trim() || "পাঠক";
+
+    if (id.startsWith("sample-") || id.startsWith("local-")) {
+      showToast("লাইভ ক্লাউড পোস্টে মন্তব্য সেভ হবে!");
+      return;
+    }
+
+    try {
+      await updateDoc(doc(db, "posts", id), {
+        comments: arrayUnion({ author, text, time: new Date().toLocaleTimeString("bn-BD") })
+      });
+      textEl.value = "";
+      showToast("মন্তব্য যুক্ত হয়েছে!");
+    } catch (e) {
+      showToast("মন্তব্য পাঠানো যায়নি।");
+    }
+  };
+
+  window.deletePost = async function (id) {
+    if (!isAdmin) return;
+    if (!confirm("আপনি কি নিশ্চিতভাবে এই পোস্টটি মুছে ফেলতে চান?")) return;
+    try {
+      await deleteDoc(doc(db, "posts", id));
+      showToast("পোস্টটি মুছে ফেলা হয়েছে।");
+    } catch (e) {
+      showToast("মুছে ফেলা সম্ভব হয়নি।");
+    }
+  };
+
+  window.sharePost = function (id) {
+    const url = `${window.location.origin}${window.location.pathname}?post=${id}`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => showToast("পোস্টের পাবলিক লিংক কপি হয়েছে!"));
+    } else {
+      prompt("এই পাবলিক লিংকটি কপি করুন:", url);
+    }
+  };
+
+  window.toggleComments = function (id) {
+    document.getElementById(`comments-${id}`)?.classList.toggle("open");
+  };
+  window.openPostModal = () => document.getElementById("postModal").classList.add("open");
+  window.closePostModal = () => document.getElementById("postModal").classList.remove("open");
+  window.toggleAdminCard = () => document.getElementById("adminCard").classList.toggle("show");
+  window.toggleTheme = () => document.body.classList.toggle("light");
+
+  window.toggleAdminMode = function () {
+    if (isAdmin) {
+      isAdmin = false;
+      document.getElementById("adminModeBtn").textContent = "অ্যাডমিন লগইন";
+      window.renderPosts();
+      showToast("অ্যাডমিন মোড বন্ধ হয়েছে।");
+      return;
+    }
+    const pin = prompt("অ্যাডমিন পিন দিন (ডিফল্ট: 4330):");
+    if (pin === "4330") {
+      isAdmin = true;
+      document.getElementById("adminModeBtn").textContent = "অ্যাডমিন চালু (লগআউট)";
+      window.renderPosts();
+      showToast("স্বাগতম আবু বকর সিদ্দিক! এখন আপনি যেকোনো পোস্ট মুছতে পারবেন।");
+    } else if (pin !== null) {
+      showToast("ভুল পিন!");
+    }
+  };
+
+  document.querySelectorAll("#categoryTabs .tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#categoryTabs .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      window.renderPosts();
+    });
+  });
+
+  window.renderPosts();
+</script>
+</body>
+</html>
